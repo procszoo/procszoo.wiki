@@ -9,14 +9,14 @@ While you can build the iproute package by *rpmbuild* command directly, the smar
     mock --rebuild iproute-2.6.32-130.el6ost.netns.2.src.rpm
     # mock will report where the building packages are
     cd path_to_result
-    sudo yum -y install iproute iproute-devel iprotue-doc
+    sudo yum -y install $(ls iproute-*.rpm | grep -v src | grep -v debuginfo)
 
 For package python-pyroute2, we need it support net namespace, hence we build a more latest version. Download python-pyroute2.f24 and build it like this
 
     wget -c http://download.fedoraproject.org/pub/fedora/linux/releases/24/Everything/source/tree/Packages/p/python-pyroute2-0.3.15-2.fc24.src.rpm
     mock --rebuild python-pyroute2-0.3.15-2.fc24.src.rpm
     cd path_to_result
-    sudo yum -y install python-pyroute2
+    sudo yum -y install $(ls python-pyroute2* | grep -v src | grep -v debuginfo)
 
 Then, you need try *ip* command again, like this
 
