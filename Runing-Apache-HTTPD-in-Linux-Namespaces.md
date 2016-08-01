@@ -1,6 +1,6 @@
-The better way to learn how to use the Linux namespcaes is to try it youself. Here we will show you how to run 3 apache HTTPD instances in a Fedora 24 VMs. The VM has 2 CPUs, 2G memory, and 40G disc.
+The better way to learn how to use the Linux namespcaes is to try it by youself. Here we will show you how to run 3 apache HTTPD instances in a Fedora 24 VMs. The VM has 2 CPUs, 2G memory, and 40G disc.
 
-1. Because we will run a HTTPD instance in the VM (this is the root namespace), and then we create 2 new namespaces and run HTTPD instances in them. Hence we have 3 namespaces to operate: the root namespaces, and the 2 new ones. and hence we open 3 terminals and name them root-ns, new-ns1, and new-ns2.
+1. Because we will run a HTTPD instance in the VM (here we are in the root namespace), and then we create 2 new namespaces and run HTTPD instances in them. Hence finally we will have 3 namespaces to operate: the root one and the 2 new ones. And hence we need open 3 terminals.  To distinguish the terminals, we name them as "root-ns", "new-ns1", and "new-ns2".
 
 2. The VM supervisor is [kvm](http://www.linux-kvm.org), and we assign IPs by *kvm*'s internel DHCP server. At beginning, we have
 
@@ -26,26 +26,26 @@ The better way to learn how to use the Linux namespcaes is to try it youself. He
      >      
      >      [nerd@localhost ~]$
 
-3. We create a bridge hence the network cards in the new net namespaces could get their IP addresses by DHCP. We can do this by GUI. Pls reference [Configure Network Bridging Using a GUI](https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Networking_Guide/sec-Configure_Network_Bridging_Using_a_GUI.html). Then, **reboot** the VM. After reboot, you will see that the bridge that we create is
+3. We create a bridge hence the network cards in the new net namespace could get their IP addresses by DHCP. We can do this by GUI. Please reference [Configure Network Bridging Using a GUI](https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Networking_Guide/sec-Configure_Network_Bridging_Using_a_GUI.html). Then, **reboot** the VM. After reboot, you will see that the *bridge* that we create
 
      >      [nerd@localhost ~]$ # in root-ns
      >      [nerd@localhost ~]$ ifconfig
-     >      bridge0: flags=4099<UP,BROADCAST,MULTICAST>  mtu 1500
-     >              ether 1a:a0:f9:fc:74:57  txqueuelen 1000  (Ethernet)
-     >              RX packets 0  bytes 0 (0.0 B)
+     >      bridge0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
+     >              inet 192.168.122.107  netmask 255.255.255.0  broadcast 192.168.122.255
+     >              inet6 fe80::819e:8732:dbd8:6d49  prefixlen 64  scopeid 0x20<link>
+     >              ether 26:4a:e4:ce:66:f5  txqueuelen 1000  (Ethernet)
+     >              RX packets 2890  bytes 266844 (260.5 KiB)
      >              RX errors 0  dropped 0  overruns 0  frame 0
-     >              TX packets 0  bytes 0 (0.0 B)
+     >              TX packets 918  bytes 97901 (95.6 KiB)
      >              TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
      >      
      >      ens3: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
-     >              inet 192.168.122.107  netmask 255.255.255.0  broadcast 192.168.122.255
-     >              inet6 fe80::c6ba:7786:ad09:394f  prefixlen 64  scopeid 0x20<link>
      >              ether 52:54:00:94:f7:da  txqueuelen 1000  (Ethernet)
-     >              RX packets 1060  bytes 84206 (82.2 KiB)
+     >              RX packets 2885  bytes 304986 (297.8 KiB)
      >              RX errors 0  dropped 0  overruns 0  frame 0
-     >              TX packets 328  bytes 35566 (34.7 KiB)
+     >              TX packets 861  bytes 94548 (92.3 KiB)
      >              TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
-     >      
+     > 
      >      lo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536
      >              inet 127.0.0.1  netmask 255.0.0.0
      >              inet6 ::1  prefixlen 128  scopeid 0x10<host>
@@ -61,7 +61,7 @@ The better way to learn how to use the Linux namespcaes is to try it youself. He
      >      [nerd@localhost ~]$
 
 
-4. Create veth pairs for the 2 new namepaces and add them to the bridge
+4. Create *veth* pairs for the 2 new namepaces and add them to the bridge
 
      >      [nerd@localhost ~]$ # in root-ns
      >      [nerd@localhost ~]$ sudo ip link add veth10 type veth peer name veth11
