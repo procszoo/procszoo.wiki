@@ -7,11 +7,9 @@ OK, let's begin.
      | namespaces     | terminal | index.html content |
      --------------------------------------------------
      | root namespace | root-ns  | root-ns            |
-     --------------------------------------------------
      | new ns1        | new-ns1  | new-ns1            |
-     --------------------------------------------------
      | new ns2        | new-ns2  | new-ns2            |
-     --------------------------------------------------
+
 
 2. We will use the *procszoo* to operate Linunx namespaces. Lets install and config it.
 
