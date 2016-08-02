@@ -271,7 +271,7 @@ Let's begin.
      >      [nerd@localhost ~]$ # sudo iptables -F
      >      [nerd@localhost ~]$
      
-    [[images/apache-httpd-instances-0.png=960x800]]   
+    [[images/apache-httpd-instances-0.png]]   
 
      
 
