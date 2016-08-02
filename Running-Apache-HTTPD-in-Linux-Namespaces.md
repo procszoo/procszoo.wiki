@@ -7,7 +7,6 @@ Let's begin.
      >      [nerd@localhost ~]$ # in root-ns
      >      [nerd@localhost ~]$ sudo yum -y install autoconf gcc make glibc-headers
      >      ... ...
-     >      [nerd@localhost ~]$ chmod go+rx ${HOME}
      >      [nerd@localhost tmp]$ git clone https://github.com/xning/procszoo.git
      >      Cloning into 'procszoo'...
      >      remote: Counting objects: 307, done.
