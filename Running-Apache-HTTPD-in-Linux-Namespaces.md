@@ -130,8 +130,8 @@ OK, let's begin.
      >      [nerd@localhost ~]$ sudo brctl show
      >      bridge name	bridge id		STP enabled	interfaces
      >      bridge0	8000.264ae4ce66f5	yes	        ens3
-     >      							                veth10
-     >      							                veth20
+     >      							            veth10
+     >      							            veth20
      >      [nerd@localhost ~]$ 
 
 7. Install and config httpd in root namespaces
