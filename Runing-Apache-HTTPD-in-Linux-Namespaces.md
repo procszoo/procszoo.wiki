@@ -5,7 +5,6 @@ Let's begin.
 1. We will use the *procszoo* to operate Linunx namespaces. Lets install and config it.
 
      >      [nerd@localhost ~]$ # in root-ns
-     >      [nerd@localhost ~]$ sudo chmod go+rx ${HOME}
      >      [nerd@localhost ~]$ sudo yum -y install autoconf gcc make glibc-headers
      >      ... ...
      >      [nerd@localhost ~]$ chmod go+rx ${HOME}
