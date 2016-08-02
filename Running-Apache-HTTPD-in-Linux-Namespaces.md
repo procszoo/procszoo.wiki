@@ -4,11 +4,11 @@ OK, let's begin.
 
 1. We will run a HTTPD instance in the VM (a.k.a, in the **root namespace**), and then we create 2 new (*new-ns1* and *new-ns2*) namespaces and run HTTPD instances in them. Hence we will have 3 process environments isolated by the Linux namespaces. Hence we need 3 terminals to control them. To distinguish these terminals, we name them as **root-ns**, **new-ns1**, and **new-ns2**.
      
-| namespaces     | terminal |
-| -------------- |:--------:|
-| root namespace | root-ns  |
-| new ns1        | new-ns1  | 
-| new ns2        | new-ns2  |
+    | namespaces     | terminal |
+    | -------------- |:--------:|
+    | root namespace | root-ns  |
+    | new ns1        | new-ns1  | 
+    | new ns2        | new-ns2  |
 
 
 2. We will use the *procszoo* to operate Linunx namespaces. Lets install and config it.
