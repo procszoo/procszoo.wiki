@@ -14,7 +14,7 @@ OK, let's begin.
 2. We will use the *procszoo* to operate Linunx namespaces. Lets install and config it.
 
      >      [nerd@localhost ~]$ # in root-ns
-     >      [nerd@localhost ~]$ **sudo yum -y install autoconf gcc make glibc-headers**
+     >      [nerd@localhost ~]$ sudo yum -y install autoconf gcc make glibc-headers
      >      ... ...
      >      [nerd@localhost tmp]$ git clone https://github.com/xning/procszoo.git
      >      Cloning into 'procszoo'...
@@ -130,8 +130,8 @@ OK, let's begin.
      >      [nerd@localhost ~]$ sudo brctl show
      >      bridge name	bridge id		STP enabled	interfaces
      >      bridge0	8000.264ae4ce66f5	yes	        ens3
-     >      							veth10
-     >      							veth20
+     >      							       veth10
+     >      							       veth20
      >      [nerd@localhost ~]$ 
 
 7. Install and config httpd in root namespaces
