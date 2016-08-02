@@ -1,8 +1,60 @@
-The better way to learn how to use the Linux namespcaes is to try it by youself. Here we will show you how to run 3 apache HTTPD instances in a Fedora 24 VMs. The VM has 2 CPUs, 2G memory, and 40G disc.
+A better way to understand how Linux namespcaes works is to try them by yourself. Here we will show you how to run 3 [apache HTTPD](http://httpd.apache.org/) instances by different Linux namespaces in a Fedora 24 VMs. The VM has 2 CPUs, 2G memory, and 40G disc.
 
-1. Because we will run a HTTPD instance in the VM (here we are in the root namespace), and then we create 2 new namespaces and run HTTPD instances in them. Hence finally we will have 3 namespaces to operate: the root one and the 2 new ones. And hence we need open 3 terminals.  To distinguish the terminals, we name them as "root-ns", "new-ns1", and "new-ns2".
+Let's begin.
 
-2. The VM supervisor is [kvm](http://www.linux-kvm.org), and we assign IPs by *kvm*'s internel DHCP server. At beginning, we have
+1. We will use the *procszoo* to operate Linunx namespaces. Lets install and config it.
+
+     >      [nerd@localhost ~]$ # in root-ns
+     >      [nerd@localhost ~]$ sudo chmod go+rx ${HOME}
+     >      [nerd@localhost ~]$ sudo yum -y install autoconf gcc make glibc-headers
+     >      ... ...
+     >      [nerd@localhost ~]$ chmod go+rx ${HOME}
+     >      [nerd@localhost tmp]$ git clone https://github.com/xning/procszoo.git
+     >      Cloning into 'procszoo'...
+     >      remote: Counting objects: 307, done.
+     >      ... ...
+     >      Resolving deltas: 100% (142/142), done.
+     >      Checking connectivity... done.
+     >      [nerd@localhost tmp]$ cd procszoo/
+     >      [nerd@localhost procszoo]$ make clean && make
+     >      rm -f configure procszoo/syscall_*.py
+     >      ... ...
+     >      [ -e configure ] && autoreconf || autoconf
+     >      ./configure
+     >      checking for ... no
+     >      checking for gcc... gcc
+     >      ... ...
+     >      checking whether we are using the GNU C compiler... yes
+     >      checking whether gcc accepts -g... yes
+     >      checking for gcc option to accept ISO C89... none needed
+     >      ... ...
+     >      checking syscall.h usability... yes
+     >      checking syscall.h presence... yes
+     >      checking for syscall.h... yes
+     >      checking '__NR_pivot_root' value... 155
+     >      checking '__NR_setns' value... 308
+     >      configure: creating ./config.status
+     >      config.status: creating procszoo/syscall_pivot_root_number.py
+     >      config.status: creating procszoo/syscall_setns_number.py
+     >      [nerd@localhost procszoo]$
+
+2. Let's check available namespaces
+
+     >      [nerd@localhost procszoo]$ # root-ns
+     >      [nerd@localhost procszoo]$ cd bin
+     >      [nerd@localhost bin]$ ./richard_parker -l
+     >      cgroup: True 
+     >      ipc   : True 
+     >      net   : True 
+     >      mount : True 
+     >      pid   : True 
+     >      user  : True 
+     >      uts   : True 
+     >      [nerd@localhost bin]$
+
+3. We will run a HTTPD instance in the VM (a.k.a, in the root namespace), and then we create 2 new namespaces and run HTTPD instances in them. Hence we will have 3 process environments isolated by the Linux namespaces. Hence we need 3 terminals to control the 3 process environments. To distinguish the terminals, we name them as "root-ns", "new-ns1", and "new-ns2".
+
+4. The VM supervisor is [kvm](http://www.linux-kvm.org), and we assign IPs by *kvm*'s internel DHCP server. At beginning, we have
 
      >      [nerd@localhost ~]$ # in root-ns
      >      [nerd@localhost ~]$ ifconfig
@@ -26,7 +78,7 @@ The better way to learn how to use the Linux namespcaes is to try it by youself.
      >      
      >      [nerd@localhost ~]$
 
-3. We create a bridge hence the network cards in the new net namespace could get their IP addresses by DHCP. We can do this by GUI. Please reference [Configure Network Bridging Using a GUI](https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Networking_Guide/sec-Configure_Network_Bridging_Using_a_GUI.html). Then, **reboot** the VM. After reboot, you will see that the *bridge* that we create
+5. We create a bridge hence the network cards in the new net namespace could get their IP addresses by DHCP. We can do this by GUI. Please reference [Configure Network Bridging Using a GUI](https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Networking_Guide/sec-Configure_Network_Bridging_Using_a_GUI.html). Then, **reboot** the VM. After reboot, you will see that the *bridge* that we create
 
      >      [nerd@localhost ~]$ # in root-ns
      >      [nerd@localhost ~]$ ifconfig
@@ -61,7 +113,7 @@ The better way to learn how to use the Linux namespcaes is to try it by youself.
      >      [nerd@localhost ~]$
 
 
-4. Create *veth* pairs for the 2 new namepaces and add them to the bridge
+6. Create *veth* pairs for the 2 new namepaces and add them to the bridge
 
      >      [nerd@localhost ~]$ # in root-ns
      >      [nerd@localhost ~]$ sudo ip link add veth10 type veth peer name veth11
@@ -77,73 +129,20 @@ The better way to learn how to use the Linux namespcaes is to try it by youself.
      >      							veth20
      >      [nerd@localhost ~]$ 
 
-5. Install and config httpd for root namespaces
+7. Install and config httpd in root namespaces
 
      >      [nerd@localhost ~]$ # in root-ns
      >      [nerd@localhost ~]$ sudo dnf -y install httpd
      >        ... ...
+     >      [nerd@localhost ~]$ 
+
+8. Create HTTPD dirs and files for the 3 procszoo environments.
+
+     >      [nerd@localhost procszoo]$ # in root-ns
      >      [nerd@localhost ~]$ echo 'root-ns' > /tmp/index.html
      >      [nerd@localhost ~]$ sudo mv /tmp/index.html /var/www/html
      >      [nerd@localhost ~]$ sudo chown apache.apache /var/www/html
      >      [nerd@localhost ~]$ sudo httpd
-
-
-6. Clone and config *procszoo*
-
-     >      [nerd@localhost ~]$ # in root-ns
-     >      [nerd@localhost ~]$ cd /tmp
-     >      [nerd@localhost tmp]$ git clone https://github.com/xning/procszoo.git
-     >      Cloning into 'procszoo'...
-     >      remote: Counting objects: 307, done.
-     >      remote: Compressing objects: 100% (135/135), done.
-     >      remote: Total 307 (delta 142), reused 299 (delta 134), pack-reused 0
-     >      Receiving objects: 100% (307/307), 92.77 KiB | 127.00 KiB/s, done.
-     >      Resolving deltas: 100% (142/142), done.
-     >      Checking connectivity... done.
-     >      [nerd@localhost tmp]$ cd procszoo/
-     >      [nerd@localhost procszoo]$ make clean && make
-     >      rm -f configure procszoo/syscall_*.py
-     >      find . -name "*.pyc" | xargs rm -f
-     >      find . -name "*~" | xargs rm -f	
-     >      rm -rf autom4te.cache config.log config.status
-     >      [ -e configure ] && autoreconf || autoconf
-     >      ./configure
-     >      checking for ... no
-     >      checking for gcc... gcc
-     >      checking whether the C compiler works... yes
-     >      checking for C compiler default output file name... a.out
-     >      checking for suffix of executables... 
-     >      checking whether we are cross compiling... no
-     >      checking for suffix of object files... o
-     >      checking whether we are using the GNU C compiler... yes
-     >      checking whether gcc accepts -g... yes
-     >      checking for gcc option to accept ISO C89... none needed
-     >      checking how to run the C preprocessor... gcc -E
-     >      checking for grep that handles long lines and -e... /usr/bin/grep
-     >      checking for egrep... /usr/bin/grep -E
-     >      checking for ANSI C header files... yes
-     >      checking for sys/types.h... yes
-     >      checking for sys/stat.h... yes
-     >      checking for stdlib.h... yes
-     >      checking for string.h... yes
-     >      checking for memory.h... yes
-     >      checking for strings.h... yes
-     >      checking for inttypes.h... yes
-     >      checking for stdint.h... yes
-     >      checking for unistd.h... yes
-     >      checking syscall.h usability... yes
-     >      checking syscall.h presence... yes
-     >      checking for syscall.h... yes
-     >      checking '__NR_pivot_root' value... 155
-     >      checking '__NR_setns' value... 308
-     >      configure: creating ./config.status
-     >      config.status: creating procszoo/syscall_pivot_root_number.py
-     >      config.status: creating procszoo/syscall_setns_number.py
-     >      [nerd@localhost procszoo]$
-
-7. Create HTTPD dirs for the new namespaces
-
-     >      [nerd@localhost procszoo]$ # in root-ns
      >      [nerd@localhost procszoo]$ for i in 1 2;do
      >      >    mkdir -p /tmp/www/new-ns${i}
      >      >    cd /tmp/www/new-ns${i}
@@ -153,7 +152,7 @@ The better way to learn how to use the Linux namespcaes is to try it by youself.
      >      > done
      >      [nerd@localhost new-ns2]$
 
-8. Create 1st namespaces
+9. Create 1st namespaces
 
      >      [nerd@localhost ~]$ # new-ns1
      >      [nerd@localhost ~]$ cd /tmp/procszoo/bin
@@ -165,7 +164,7 @@ The better way to learn how to use the Linux namespcaes is to try it by youself.
      >      [root@localhost bin]# ip link set lo up
      >      [root@localhost bin]# 
 
-9. Create 2nd namespaces
+10. Create 2nd namespaces
 
      >      [nerd@localhost ~]$ # new-ns2
      >      [nerd@localhost ~]$ cd /tmp/procszoo/bin
@@ -177,7 +176,7 @@ The better way to learn how to use the Linux namespcaes is to try it by youself.
      >      [root@localhost bin]# ip link set lo up
      >      [root@localhost bin]#
 
-10. Add network devices to the new namespaces
+11. Add network devices to the new namespaces
 
      >      [nerd@localhost ~]$ # root-ns
      >      [nerd@localhost ~]$ [ -d /var/run/netns ] | sudo mkdir -p  /var/run/netns
@@ -222,9 +221,9 @@ The better way to learn how to use the Linux namespcaes is to try it by youself.
      >      
      >      [root@localhost bin]# 
 
-11. Enable network for 2nd namespaces and config HTTPD
+13. Enable network for 2nd namespaces and config HTTPD
 
-     >      [root@localhost bin]# #sub-ns2
+     >      [root@localhost bin]# # new-ns2
      >      [root@localhost bin]# ip link set veth21 up
      >      [root@localhost bin]# dhclient veth21
      >      [root@localhost bin]# mount --bind /tmp/www/new-ns2/logs /etc/httpd/logs
@@ -254,8 +253,9 @@ The better way to learn how to use the Linux namespcaes is to try it by youself.
      >      [root@localhost bin]#
 
 
-12. Let's try the 3 HTTPD by curl
+14. Let's try the 3 HTTPD by curl
 
+     >      [nerd@localhost ~]$ # root-ns
      >      [nerd@localhost ~]$ for ip in 192.168.122.107 192.168.122.169 192.168.122.108;do
      >      >     echo -n ${ip}:
      >      >     curl http://${ip}
@@ -264,3 +264,16 @@ The better way to learn how to use the Linux namespcaes is to try it by youself.
      >      192.168.122.169:new-ns1
      >      192.168.122.108:new-ns2
      >      [nerd@localhost ~]$
+
+15. Let's access the 3 HTTPD instances in VM's host machine
+     First, we need adjust the iptables.
+
+     >      [nerd@localhost ~]$ # root-ns
+     >      [nerd@localhost ~]$ # sudo iptables -F
+     >      [nerd@localhost ~]$
+     
+     
+
+     
+
+The above steps show that *rootfs* is not always necessary.
