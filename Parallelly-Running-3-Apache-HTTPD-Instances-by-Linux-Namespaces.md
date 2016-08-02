@@ -276,7 +276,8 @@ OK, let's begin.
      >      [nerd@localhost ~]$ # root-ns
      >      [nerd@localhost ~]$ # sudo iptables -F
      >      [nerd@localhost ~]$
-     
+  
+    You see,    
     [[images/apache-httpd-instances-0.png]]   
 
      
