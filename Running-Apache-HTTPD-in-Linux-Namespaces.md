@@ -2,7 +2,7 @@ A better way to understand how Linux namespcaes works is to try them by yourself
 
 OK, let's begin.
 
-1. We will run a HTTPD instance in the VM (a.k.a, in the root namespace), and then we create 2 new namespaces and run HTTPD instances in them. Hence we will have 3 process environments isolated by the Linux namespaces. Hence we need 3 terminals to control the 3 process environments. To distinguish the terminals, we name them as **root-ns**, **new-ns1**, and **new-ns2**.
+1. We will run a HTTPD instance in the VM (a.k.a, in the root namespace), and then we create 2 new namespaces and run HTTPD instances in them. Hence we will have 3 process environments isolated by the Linux namespaces. Hence we need 3 terminals to control them. To distinguish these terminals, we name them as **root-ns**, **new-ns1**, and **new-ns2**.
 
 2. We will use the *procszoo* to operate Linunx namespaces. Lets install and config it.
 
