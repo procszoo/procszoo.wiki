@@ -20,3 +20,4 @@ Comparing with the unshare(1) 2-processes model, the *spawn_namespace* is a 3-pr
 
 How do these pipe file descriptors are distributed in the 3 processes and how does the *spawn_namespaces* method uses these pipes' file descriptors are as follows
 
+[[images/spawn-namesapces-method-work-flow.png]]
