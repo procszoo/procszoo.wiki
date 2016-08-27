@@ -1,1 +1,1 @@
-The [commit](https://paste.fedoraproject.org/413792/)
+The [commit](https://da.gd/68rCb)
