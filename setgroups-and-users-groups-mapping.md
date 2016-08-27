@@ -28,7 +28,7 @@ Before we creating a new *user namespaces*, the *users* and *groups* memberships
 The what is if we create a new *user namespcaes*?
 
 >     nerd@ubuntu:~/Public/projects/procszoo/bin$ ./richard_parker --no-maproot # default will map root automatically
->     nobody@ubuntu:~/Public/projects/procszoo/bin$ ./mamaji -l 2>&1 | xargs -I{} echo '>     {}'
+>     nobody@ubuntu:~/Public/projects/procszoo/bin$ ./mamaji -l | xargs -I{} echo '>     {}'
 >     Type                  Name             ID          
 >     real user             nobody           65534       
 >     effective user        nobody           65534       
