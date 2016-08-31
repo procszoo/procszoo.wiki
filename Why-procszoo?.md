@@ -1,1 +1,1 @@
-[Solving Fat JAR Woes at HubSpot](https://www.infoq.com/news/2016/08/fatjars-woes-at-hubspot)
+[Solving Fat JAR Woes at HubSpot](https://www.infoq.com/news/2016/08/fatjars-woes-at-hubspot)([Chinese Version](http://www.infoq.com/cn/news/2016/08/fatjars-woes-at-hubspot))
