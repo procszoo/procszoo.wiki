@@ -1,1 +1,1 @@
-[Solving Fat JAR Woes at HubSpot](https://www.infoq.com/news/2016/08/fatjars-woes-at-hubspot)([Chinese Version](http://www.infoq.com/cn/news/2016/08/fatjars-woes-at-hubspot))
+Take a look at [Solving Fat JAR Woes at HubSpot](https://www.infoq.com/news/2016/08/fatjars-woes-at-hubspot)([Chinese Version](http://www.infoq.com/cn/news/2016/08/fatjars-woes-at-hubspot)), you will find that [procszoo](https://github.com/xning/procszoo) could be used to resolve such problem.
