@@ -2,7 +2,7 @@ The "user" namespace support in RHEL7 is a [technology preview](https://access.r
 
 A simple way is run following command by *super user* priveleges
 
-    grubby --args="user_namespace.enable=1" --update-kernel=$(grubby --default-kernel)
+    grubby --args="user_namespace.enable=1" --update-kernel="$(grubby --default-kernel)"
     reboot
 
 I think you have known how to disable the "user" namespace. But even we have enabled the "user" namespace, when creating all available namespaces (hence we will create a new user namespace) on the RHEL7/CentOS7, we still need
