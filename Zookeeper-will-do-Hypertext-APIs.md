@@ -6,4 +6,5 @@ Yes, the *zookeeper* need run a zoo and take care of each process animal.
 
 
 Reference:
-1. [REST is over](http://v.qq.com/x/cover/e7hi6lep1yc51ca.html?vid=y0018o37q5l)
+* [REST is over](http://blog.steveklabnik.com/posts/2012-02-23-rest-is-over)
+* [Do you really know why you prefer REST over RPC?](https://apihandyman.io/do-you-really-know-why-you-prefer-rest-over-rpc/)
