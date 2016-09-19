@@ -1,3 +1,5 @@
+We don't consider wireless interfaces at all. For why, pls reference [Bridging with a wireless NIC](https://wiki.debian.org/BridgeNetworkConnections#Bridging_with_a_wireless_NIC) and [Bridging wlan0 to eth0](http://serverfault.com/questions/152363/bridging-wlan0-to-eth0).
+
 For *procszoo* normal users, to create a network device and configure network and enable network is not a piece of cake. The good news is if the user has a wired network connection and dhcp is available, we could do a zeroconf network creating and configuring.
 
 1. Install procszoo.
