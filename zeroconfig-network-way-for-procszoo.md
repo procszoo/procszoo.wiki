@@ -1,5 +1,13 @@
 We don't consider wireless interfaces at all. For why, pls reference [Bridging with a wireless NIC](https://wiki.debian.org/BridgeNetworkConnections#Bridging_with_a_wireless_NIC) and [Bridging wlan0 to eth0](http://serverfault.com/questions/152363/bridging-wlan0-to-eth0).
 
+Suppose now the _eth0_ is the default route output interface, and the _eth0_ got is address by DHCP. Then we run following command
+
+    sudo ./richard_parker --network veth --bridge br0 --interface eth0
+
+Then _richard\_parker_ will first create the bridge _br0_, down the _eth0_, after that it add the _eth0_ to _br0_, then up _br0_ and _eth0_. After that it will do dhcp for _br0_.
+
+Until now everything sounds good. But _NetworkManager_ will do dhcp for _eth0_ again. That's cause we have two default routes. That's bad enough. 
+
 For *procszoo* normal users, to create a network device and configure network and enable network is not a piece of cake. The good news is if the user has a wired network connection and dhcp is available, we could do a zeroconf network creating and configuring.
 
 1. Install procszoo.
